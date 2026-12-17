@@ -1,0 +1,270 @@
+{
+  "config": {
+    "error": {
+      "missing_grid_sensor": "Veuillez sélectionner au moins un capteur de puissance réseau."
+    },
+    "step": {
+      "user": {
+        "title": "Configuration d'IntiFlow Pilot",
+        "description": "Configurez vos capteurs réseau (mono ou triphasé via +), la gestion tarifaire HP/HC ou EDF Tempo, et le lissage du surplus.",
+        "data": {
+          "name": "Nom de l'instance",
+          "grid_power_entities": "Capteur(s) de puissance réseau (W)",
+          "invert_grid_sign": "Inverser le signe réseau (si > 0 = injection)",
+          "pv_power_entities": "Capteur(s) de production solaire PV (optionnel)",
+          "battery_power_entity": "Capteur de puissance batterie (optionnel)",
+          "battery_soc_entity": "Capteur de charge batterie SoC % (optionnel)",
+          "tariff_mode": "Mode tarifaire (HP/HC ou EDF Tempo)",
+          "tariff_entity_id": "Entité tarifaire HP/HC ou Tempo (optionnel)",
+          "tariff_hc_values": "Mots-clés Heures Creuses (séparés par virgule)",
+          "tariff_block_surplus_on_red": "Bloquer le pilotage surplus en jour Tempo Rouge",
+          "tariff_force_on_hc": "Forcer la marche en Heures Creuses / Tempo Bleu",
+          "scan_interval": "Intervalle d'évaluation (secondes)",
+          "smoothing_window_s": "Fenêtre de lissage du surplus (secondes)"
+        },
+        "data_description": {
+          "name": "Nom affiché dans Home Assistant pour l'appareil et l'intégration.",
+          "grid_power_entities": "Cliquez sur + pour ajouter 1 capteur (monophasé) ou plusieurs capteurs L1/L2/L3 (triphasé) ; la somme est calculée automatiquement.",
+          "invert_grid_sign": "Convention standard : positif = soutirage, négatif = injection. Cochez si votre compteur inverse ce signe.",
+          "pv_power_entities": "Cliquez sur + pour ajouter 1 ou plusieurs capteurs de production solaire (plusieurs onduleurs ou phases).",
+          "battery_power_entity": "Puissance instantanée de la batterie en watts (positif = charge, négatif = décharge).",
+          "battery_soc_entity": "Niveau de charge de la batterie en pourcentage (0 à 100 %).",
+          "tariff_mode": "Sélectionnez HP/HC ou EDF Tempo pour adapter automatiquement le pilotage selon la tarification.",
+          "tariff_entity_id": "Entité binaire ou texte indiquant l'état HP/HC ou la couleur Tempo du jour (Bleu, Blanc, Rouge).",
+          "tariff_hc_values": "Mots-clés séparés par des virgules reconnus comme Heures Creuses (ex. hc,offpeak,creuses,bleu).",
+          "tariff_block_surplus_on_red": "Empêche le déclenchement automatique sur surplus solaire lors des journées Tempo Rouge.",
+          "tariff_force_on_hc": "Active automatiquement les équipements en Heures Creuses ou Tempo Bleu selon la planification.",
+          "scan_interval": "Fréquence de vérification des puissances et de mise à jour des relais (5 à 60 s).",
+          "smoothing_window_s": "Lisse les variations rapides (nuages, appels de courant brefs) pour éviter les micro-coupures."
+        }
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "invalid_thresholds": "Le seuil d'arrêt doit être strictement inférieur au seuil de démarrage.",
+      "missing_grid_sensor": "Veuillez sélectionner au moins un capteur de puissance réseau.",
+      "missing_actuator": "Veuillez sélectionner au moins une entité de commande."
+    },
+    "step": {
+      "init": {
+        "title": "Gestion d'IntiFlow Pilot",
+        "description": "Choisissez une action : ajouter un équipement, modifier/supprimer un équipement existant, ou régler les capteurs et tarifs.",
+        "menu_options": {
+          "add_load": "Ajouter un équipement piloté",
+          "select_load": "Modifier ou supprimer un équipement",
+          "global_settings": "Paramètres généraux, triphasé et tarif"
+        }
+      },
+      "global_settings": {
+        "title": "Paramètres généraux",
+        "description": "Ajustez les capteurs réseau/PV (mono ou triphasé via +), les options HP/HC ou Tempo et les temporisations.",
+        "data": {
+          "grid_power_entities": "Capteur(s) de puissance réseau (W)",
+          "invert_grid_sign": "Inverser le signe réseau (si > 0 = injection)",
+          "pv_power_entities": "Capteur(s) de production solaire PV (optionnel)",
+          "battery_power_entity": "Capteur de puissance batterie (optionnel)",
+          "battery_soc_entity": "Capteur de charge batterie SoC % (optionnel)",
+          "tariff_mode": "Mode tarifaire (HP/HC ou EDF Tempo)",
+          "tariff_entity_id": "Entité tarifaire HP/HC ou Tempo (optionnel)",
+          "tariff_hc_values": "Mots-clés Heures Creuses (séparés par virgule)",
+          "tariff_block_surplus_on_red": "Bloquer le pilotage surplus en jour Tempo Rouge",
+          "tariff_force_on_hc": "Forcer la marche en Heures Creuses / Tempo Bleu",
+          "scan_interval": "Intervalle d'évaluation (secondes)",
+          "smoothing_window_s": "Fenêtre de lissage du surplus (secondes)"
+        },
+        "data_description": {
+          "grid_power_entities": "Cliquez sur + pour ajouter 1 capteur ou plusieurs capteurs de phase (L1, L2, L3) en triphasé.",
+          "invert_grid_sign": "Cochez si votre compteur affiche une valeur positive lorsqu'il injecte sur le réseau.",
+          "pv_power_entities": "Cliquez sur + pour ajouter 1 ou plusieurs capteurs de production photovoltaïque.",
+          "battery_power_entity": "Puissance instantanée de charge/décharge de la batterie en watts.",
+          "battery_soc_entity": "État de charge de la batterie en pourcentage (%).",
+          "tariff_mode": "Active la gestion tarifaire HP/HC ou EDF Tempo.",
+          "tariff_entity_id": "Entité binaire ou texte exposant l'état HP/HC ou la couleur Tempo.",
+          "tariff_hc_values": "Liste séparée par des virgules des valeurs interprétées comme Heures Creuses.",
+          "tariff_block_surplus_on_red": "Bloque le pilotage automatique sur surplus les jours Tempo Rouge.",
+          "tariff_force_on_hc": "Force la marche pendant les périodes Heures Creuses / Tempo Bleu.",
+          "scan_interval": "Intervalle entre deux évaluations du moteur de pilotage (secondes).",
+          "smoothing_window_s": "Fenêtre de lissage exponentiel (EMA) appliquée à la puissance réseau (secondes)."
+        }
+      },
+      "add_load": {
+        "title": "Ajouter un équipement piloté",
+        "description": "Définissez les relais de commande (1 ou plusieurs en triphasé via +), les capteurs de puissance, les seuils et les sécurités.",
+        "data": {
+          "name": "Nom de l'équipement",
+          "actuator_entity_ids": "Entité(s) de commande (switch / relais)",
+          "power_entity_ids": "Capteur(s) de puissance dédiée (optionnel)",
+          "safety_binary_entity_id": "Capteur binaire de sécurité (optionnel)",
+          "priority": "Rang de priorité (1 = plus prioritaire)",
+          "p_start_w": "Seuil de démarrage surplus (W)",
+          "p_stop_w": "Seuil d'arrêt (W, négatif = tolérance soutirage)",
+          "p_nominal_w": "Puissance nominale estimée (W)",
+          "t_confirm_on_s": "Temporisation confirmation marche (s)",
+          "t_confirm_off_s": "Temporisation confirmation arrêt (s)",
+          "t_min_on_s": "Durée minimale de marche (s)",
+          "t_min_off_s": "Durée minimale d'arrêt (s)",
+          "allow_lower_priority_bypass": "Autoriser le débordement vers priorité inférieure",
+          "allow_battery_discharge_share": "Autoriser le partage de charge batterie",
+          "battery_min_soc_pct": "SoC batterie minimum requis (%)"
+        },
+        "data_description": {
+          "name": "Nom lisible de l'équipement piloté (ex. Chauffe-eau, PAC, Borne VE).",
+          "actuator_entity_ids": "Cliquez sur + pour sélectionner 1 relais ou plusieurs relais/phases (ex. L1, L2, L3) pilotés ensemble.",
+          "power_entity_ids": "Cliquez sur + pour ajouter 1 ou plusieurs capteurs de puissance dédiés à cet équipement.",
+          "safety_binary_entity_id": "Si cet état passe à ON, l'équipement est immédiatement coupé par sécurité.",
+          "priority": "Plus le numéro est bas (1, 2, 3...), plus l'équipement reçoit le surplus en priorité.",
+          "p_start_w": "Surplus disponible requis pour déclencher la mise en marche.",
+          "p_stop_w": "Exemple : -200 W tolère jusqu'à 200 W de soutirage réseau avant de couper.",
+          "p_nominal_w": "Puissance de référence utilisée si aucun capteur de puissance n'est associé.",
+          "t_confirm_on_s": "Durée continue au-dessus du seuil de démarrage avant d'enclencher.",
+          "t_confirm_off_s": "Durée continue sous le seuil d'arrêt avant de couper (anti-nuages).",
+          "t_min_on_s": "Temps minimal de fonctionnement une fois l'équipement allumé.",
+          "t_min_off_s": "Temps de pause obligatoire après une coupure pour protéger l'équipement.",
+          "allow_lower_priority_bypass": "Permet à une charge de priorité inférieure d'utiliser le surplus si la priorité supérieure attend un seuil plus élevé.",
+          "allow_battery_discharge_share": "Autorise l'utilisation de la puissance de charge batterie si le SoC est suffisant.",
+          "battery_min_soc_pct": "Pourcentage minimal de charge batterie requis pour partager la puissance de charge."
+        }
+      },
+      "select_load": {
+        "title": "Sélectionner un équipement",
+        "description": "Choisissez l'équipement à modifier ou à supprimer.",
+        "data": {
+          "load_id": "Équipement piloté",
+          "action": "Action à effectuer"
+        },
+        "data_description": {
+          "load_id": "Sélectionnez l'équipement dans la liste.",
+          "action": "Choisissez de modifier ses paramètres ou de le supprimer."
+        }
+      },
+      "edit_load": {
+        "title": "Modifier l'équipement",
+        "description": "Mettez à jour les relais (mono/triphasé via +), capteurs de puissance, seuils et temporisations.",
+        "data": {
+          "name": "Nom de l'équipement",
+          "actuator_entity_ids": "Entité(s) de commande (switch / relais)",
+          "power_entity_ids": "Capteur(s) de puissance dédiée (optionnel)",
+          "safety_binary_entity_id": "Capteur binaire de sécurité (optionnel)",
+          "priority": "Rang de priorité (1 = plus prioritaire)",
+          "p_start_w": "Seuil de démarrage surplus (W)",
+          "p_stop_w": "Seuil d'arrêt (W, négatif = tolérance soutirage)",
+          "p_nominal_w": "Puissance nominale estimée (W)",
+          "t_confirm_on_s": "Temporisation confirmation marche (s)",
+          "t_confirm_off_s": "Temporisation confirmation arrêt (s)",
+          "t_min_on_s": "Durée minimale de marche (s)",
+          "t_min_off_s": "Durée minimale d'arrêt (s)",
+          "allow_lower_priority_bypass": "Autoriser le débordement vers priorité inférieure",
+          "allow_battery_discharge_share": "Autoriser le partage de charge batterie",
+          "battery_min_soc_pct": "SoC batterie minimum requis (%)"
+        },
+        "data_description": {
+          "name": "Nom lisible de l'équipement piloté.",
+          "actuator_entity_ids": "Cliquez sur + pour sélectionner 1 relais ou plusieurs relais/phases pilotés ensemble.",
+          "power_entity_ids": "Cliquez sur + pour ajouter 1 ou plusieurs capteurs de puissance dédiés.",
+          "safety_binary_entity_id": "Coupe l'équipement si ce capteur de sécurité passe à ON.",
+          "priority": "Rang de priorité (1 = priorité maximale).",
+          "p_start_w": "Surplus disponible requis pour démarrer.",
+          "p_stop_w": "Seuil d'arrêt (valeur négative = tolérance de soutirage réseau).",
+          "p_nominal_w": "Puissance nominale estimée en watts.",
+          "t_confirm_on_s": "Temps continu au-dessus du seuil de démarrage avant enclenchement (s).",
+          "t_confirm_off_s": "Temps continu sous le seuil d'arrêt avant coupure (s).",
+          "t_min_on_s": "Durée minimale de marche avant coupure autorisée (s).",
+          "t_min_off_s": "Durée minimale d'arrêt avant redémarrage autorisé (s).",
+          "allow_lower_priority_bypass": "Autorise le débordement vers une charge de priorité inférieure.",
+          "allow_battery_discharge_share": "Autorise l'utilisation de la puissance de charge batterie.",
+          "battery_min_soc_pct": "Niveau minimum de batterie (%) requis."
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "load_pilot_mode": {
+        "state": {
+          "auto": "Automatique (Surplus / Planning)",
+          "manual_on": "Marche forcée",
+          "manual_off": "Arrêt forcé"
+        }
+      }
+    },
+    "sensor": {
+      "decision_reason": {
+        "state": {
+          "safety_or_unavailable": "Sécurité ou capteur indisponible",
+          "manual_override": "Forçage manuel actif",
+          "tariff_red_blocked": "Bloqué (Tempo Rouge)",
+          "tariff_hc_force_on": "Forcé (Heures Creuses)",
+          "schedule_force_on": "Planifié : Forcé ON",
+          "schedule_blocked": "Planifié : Bloqué",
+          "surplus_min_on_hold": "Maintien marche minimum",
+          "surplus_min_off_hold": "Pause arrêt minimum",
+          "surplus_confirm_on_wait": "Confirmation allumage en cours",
+          "surplus_confirm_off_wait": "Confirmation arrêt en cours",
+          "surplus_allocated": "Surplus solaire alloué",
+          "surplus_insufficient": "Surplus insuffisant"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_manual_override": {
+      "name": "Forçage manuel d'un équipement",
+      "description": "Force un équipement en marche, à l'arrêt ou le repasse en mode automatique, avec minuterie optionnelle.",
+      "fields": {
+        "load_id": {
+          "name": "Identifiant de l'équipement",
+          "description": "Identifiant technique de l'équipement piloté (ex. chauffe_eau)."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "Choisissez Automatique, Marche forcée ou Arrêt forcé."
+        },
+        "duration_minutes": {
+          "name": "Durée du forçage (minutes)",
+          "description": "0 = permanent jusqu'au prochain changement manuel."
+        }
+      }
+    },
+    "set_schedule_slots": {
+      "name": "Définir des créneaux de planification (15 min)",
+      "description": "Configure une plage de créneaux de 15 minutes (0 = 00h00, 95 = 23h45) pour un jour donné.",
+      "fields": {
+        "load_id": {
+          "name": "Identifiant de l'équipement",
+          "description": "Identifiant technique de l'équipement piloté (ex. chauffe_eau)."
+        },
+        "day": {
+          "name": "Jour de la semaine (0 = Lundi, 6 = Dimanche)",
+          "description": "0 = Lundi, 1 = Mardi, 2 = Mercredi, 3 = Jeudi, 4 = Vendredi, 5 = Samedi, 6 = Dimanche."
+        },
+        "start_slot": {
+          "name": "Créneau de début (0-95)",
+          "description": "Index de début sur 96 créneaux de 15 min (0 = 00h00, 24 = 06h00, 88 = 22h00)."
+        },
+        "end_slot": {
+          "name": "Créneau de fin (0-95)",
+          "description": "Index de fin inclus sur 96 créneaux de 15 min (23 = 05h45, 95 = 23h45)."
+        },
+        "action": {
+          "name": "Action",
+          "description": "Action appliquée sur les créneaux sélectionnés."
+        }
+      }
+    },
+    "apply_schedule_preset": {
+      "name": "Appliquer un préréglage hebdomadaire",
+      "description": "Applique rapidement un profil type sur les 7 jours de la semaine.",
+      "fields": {
+        "load_id": {
+          "name": "Identifiant de l'équipement",
+          "description": "Identifiant technique de l'équipement piloté (ex. chauffe_eau)."
+        },
+        "preset": {
+          "name": "Préréglage",
+          "description": "Profil hebdomadaire à appliquer sur les 7 jours."
+        }
+      }
+    }
+  }
+}

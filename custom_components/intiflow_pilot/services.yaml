@@ -1,0 +1,112 @@
+set_manual_override:
+  name: Forçage manuel d'un équipement
+  description: Force un équipement en marche, à l'arrêt ou le repasse en mode automatique, avec minuterie optionnelle.
+  fields:
+    load_id:
+      name: Identifiant de l'équipement
+      description: Identifiant technique de l'équipement piloté (ex. chauffe_eau).
+      required: true
+      selector:
+        text: {}
+    mode:
+      name: Mode
+      description: Choisissez Automatique, Marche forcée ou Arrêt forcé.
+      required: true
+      selector:
+        select:
+          options:
+            - label: Automatique (Planning / Surplus)
+              value: none
+            - label: Marche forcée
+              value: on
+            - label: Arrêt forcé
+              value: off
+    duration_minutes:
+      name: Durée du forçage (minutes)
+      description: 0 = permanent jusqu'au prochain changement manuel.
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 1440
+          step: 1
+          mode: box
+          unit_of_measurement: min
+
+set_schedule_slots:
+  name: Définir des créneaux de planification (15 min)
+  description: Configure une plage de créneaux de 15 minutes (0 = 00h00, 95 = 23h45) pour un jour donné.
+  fields:
+    load_id:
+      name: Identifiant de l'équipement
+      description: Identifiant technique de l'équipement piloté (ex. chauffe_eau).
+      required: true
+      selector:
+        text: {}
+    day:
+      name: Jour de la semaine (0 = Lundi, 6 = Dimanche)
+      description: 0 = Lundi, 1 = Mardi, 2 = Mercredi, 3 = Jeudi, 4 = Vendredi, 5 = Samedi, 6 = Dimanche.
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 6
+          step: 1
+          mode: box
+    start_slot:
+      name: Créneau de début (0-95)
+      description: Index de début sur 96 créneaux de 15 min (0 = 00h00, 24 = 06h00, 88 = 22h00).
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 95
+          step: 1
+          mode: box
+    end_slot:
+      name: Créneau de fin (0-95)
+      description: Index de fin inclus sur 96 créneaux de 15 min (23 = 05h45, 95 = 23h45).
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 95
+          step: 1
+          mode: box
+    action:
+      name: Action
+      description: Action appliquée sur les créneaux sélectionnés.
+      required: true
+      selector:
+        select:
+          options:
+            - label: Marche forcée (ex. Heures Creuses)
+              value: force_on
+            - label: Auto Surplus solaire
+              value: auto_surplus
+            - label: Bloqué / Interdit
+              value: blocked
+
+apply_schedule_preset:
+  name: Appliquer un préréglage hebdomadaire
+  description: Applique rapidement un profil type sur les 7 jours de la semaine.
+  fields:
+    load_id:
+      name: Identifiant de l'équipement
+      description: Identifiant technique de l'équipement piloté (ex. chauffe_eau).
+      required: true
+      selector:
+        text: {}
+    preset:
+      name: Préréglage
+      description: Profil hebdomadaire à appliquer sur les 7 jours.
+      required: true
+      selector:
+        select:
+          options:
+            - label: Tout en Auto Surplus solaire
+              value: all_surplus
+            - label: Heures creuses nuit (00h-06h & 22h-00h) + Surplus journée
+              value: offpeak_night_surplus_day
+            - label: Tout bloqué
+              value: all_blocked

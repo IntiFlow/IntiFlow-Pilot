@@ -1,0 +1,270 @@
+{
+  "config": {
+    "error": {
+      "missing_grid_sensor": "Please select at least one grid power sensor."
+    },
+    "step": {
+      "user": {
+        "title": "IntiFlow Pilot Setup",
+        "description": "Configure grid/PV sensors (single or three-phase via +), HP/HC or Tempo tariff rules, and smoothing.",
+        "data": {
+          "name": "Instance name",
+          "grid_power_entities": "Grid power sensor(s) (W)",
+          "invert_grid_sign": "Invert grid power sign (if > 0 = export)",
+          "pv_power_entities": "Solar PV power sensor(s) (optional)",
+          "battery_power_entity": "Battery power sensor (optional)",
+          "battery_soc_entity": "Battery State of Charge % (optional)",
+          "tariff_mode": "Tariff mode (HP/HC or Tempo)",
+          "tariff_entity_id": "HP/HC or Tempo tariff entity (optional)",
+          "tariff_hc_values": "Off-peak keywords (comma-separated)",
+          "tariff_block_surplus_on_red": "Block surplus control on Tempo Red days",
+          "tariff_force_on_hc": "Force loads ON during Off-Peak / Tempo Blue",
+          "scan_interval": "Evaluation interval (seconds)",
+          "smoothing_window_s": "Surplus smoothing window (seconds)"
+        },
+        "data_description": {
+          "name": "Display name for the device and integration instance in Home Assistant.",
+          "grid_power_entities": "Click + to add 1 sensor (single-phase) or multiple phase sensors L1/L2/L3 (three-phase); values are summed.",
+          "invert_grid_sign": "Standard convention: positive = import, negative = export. Enable if inverted.",
+          "pv_power_entities": "Click + to add one or more solar production sensors.",
+          "battery_power_entity": "Instantaneous battery power in watts (positive = charging, negative = discharging).",
+          "battery_soc_entity": "Battery State of Charge percentage (0 to 100%).",
+          "tariff_mode": "Select HP/HC or EDF Tempo tariff handling.",
+          "tariff_entity_id": "Binary or text entity indicating HP/HC state or Tempo color (Blue, White, Red).",
+          "tariff_hc_values": "Comma-separated keywords treated as Off-Peak (e.g. hc,offpeak,creuses,bleu).",
+          "tariff_block_surplus_on_red": "Blocks automatic surplus activation on Tempo Red days.",
+          "tariff_force_on_hc": "Forces loads ON during Off-Peak or Tempo Blue periods.",
+          "scan_interval": "How often power sensors are evaluated and actuators updated (5 to 60 s).",
+          "smoothing_window_s": "Smooths short cloud dips and transient spikes to avoid chattering."
+        }
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "invalid_thresholds": "Stop threshold must be strictly lower than start threshold.",
+      "missing_grid_sensor": "Please select at least one grid power sensor.",
+      "missing_actuator": "Please select at least one control entity."
+    },
+    "step": {
+      "init": {
+        "title": "IntiFlow Pilot Management",
+        "description": "Add a managed load, edit or remove an existing load, or update global sensors and tariff options.",
+        "menu_options": {
+          "add_load": "Add a managed load",
+          "select_load": "Edit or delete a managed load",
+          "global_settings": "Global settings, three-phase & tariff"
+        }
+      },
+      "global_settings": {
+        "title": "Global settings",
+        "description": "Update single/three-phase grid and PV sensors (via +), HP/HC or Tempo rules, and timers.",
+        "data": {
+          "grid_power_entities": "Grid power sensor(s) (W)",
+          "invert_grid_sign": "Invert grid power sign (if > 0 = export)",
+          "pv_power_entities": "Solar PV power sensor(s) (optional)",
+          "battery_power_entity": "Battery power sensor (optional)",
+          "battery_soc_entity": "Battery State of Charge % (optional)",
+          "tariff_mode": "Tariff mode (HP/HC or Tempo)",
+          "tariff_entity_id": "HP/HC or Tempo tariff entity (optional)",
+          "tariff_hc_values": "Off-peak keywords (comma-separated)",
+          "tariff_block_surplus_on_red": "Block surplus control on Tempo Red days",
+          "tariff_force_on_hc": "Force loads ON during Off-Peak / Tempo Blue",
+          "scan_interval": "Evaluation interval (seconds)",
+          "smoothing_window_s": "Surplus smoothing window (seconds)"
+        },
+        "data_description": {
+          "grid_power_entities": "Click + to add 1 sensor or multiple phase sensors (L1, L2, L3).",
+          "invert_grid_sign": "Enable if your meter reports positive values when exporting to the grid.",
+          "pv_power_entities": "Click + to add one or more solar production sensors.",
+          "battery_power_entity": "Instantaneous battery power (W).",
+          "battery_soc_entity": "Battery State of Charge (%).",
+          "tariff_mode": "Select HP/HC or Tempo tariff mode.",
+          "tariff_entity_id": "Entity exposing HP/HC state or Tempo day color.",
+          "tariff_hc_values": "Comma-separated values matching Off-Peak state.",
+          "tariff_block_surplus_on_red": "Blocks surplus control on Tempo Red days.",
+          "tariff_force_on_hc": "Forces loads ON during Off-Peak / Tempo Blue.",
+          "scan_interval": "Interval between engine evaluations (seconds).",
+          "smoothing_window_s": "Exponential moving average (EMA) smoothing window on grid power (seconds)."
+        }
+      },
+      "add_load": {
+        "title": "Add a managed load",
+        "description": "Configure control relay(s) (single or multi-phase via +), power sensors, thresholds, and safety.",
+        "data": {
+          "name": "Load name",
+          "actuator_entity_ids": "Control entity(ies) (switch / relay)",
+          "power_entity_ids": "Dedicated power sensor(s) (optional)",
+          "safety_binary_entity_id": "External safety binary sensor (optional)",
+          "priority": "Priority rank (1 = highest)",
+          "p_start_w": "Surplus start threshold (W)",
+          "p_stop_w": "Stop threshold (W, negative = import tolerance)",
+          "p_nominal_w": "Estimated nominal power (W)",
+          "t_confirm_on_s": "Turn-on confirmation delay (s)",
+          "t_confirm_off_s": "Turn-off confirmation delay (s)",
+          "t_min_on_s": "Minimum on-time (s)",
+          "t_min_off_s": "Minimum off-time (s)",
+          "allow_lower_priority_bypass": "Allow bypass to lower-priority loads",
+          "allow_battery_discharge_share": "Allow sharing battery charging power",
+          "battery_min_soc_pct": "Minimum required battery SoC (%)"
+        },
+        "data_description": {
+          "name": "Friendly name for the load (e.g. Water Heater, Heat Pump, EV Charger).",
+          "actuator_entity_ids": "Click + to select 1 relay or multiple relays/phases switched together.",
+          "power_entity_ids": "Click + to add one or more dedicated power sensors for this load.",
+          "safety_binary_entity_id": "Immediately turns the load OFF when ON.",
+          "priority": "Lower number (1, 2, 3...) means higher surplus priority.",
+          "p_start_w": "Available surplus required to switch ON.",
+          "p_stop_w": "Negative value tolerates temporary grid import before switching OFF.",
+          "p_nominal_w": "Reference power used when no dedicated power sensor is configured.",
+          "t_confirm_on_s": "Continuous time above start threshold before turning ON.",
+          "t_confirm_off_s": "Continuous time below stop threshold before turning OFF.",
+          "t_min_on_s": "Minimum time the load stays ON once started.",
+          "t_min_off_s": "Minimum cooldown time before restarting.",
+          "allow_lower_priority_bypass": "Lets lower-priority loads use surplus if a higher-priority load waits for a higher threshold.",
+          "allow_battery_discharge_share": "Allows using battery charging power when SoC is above threshold.",
+          "battery_min_soc_pct": "Minimum battery SoC (%) required to share charging power."
+        }
+      },
+      "select_load": {
+        "title": "Select a managed load",
+        "description": "Choose a load to edit or remove.",
+        "data": {
+          "load_id": "Managed load",
+          "action": "Action"
+        },
+        "data_description": {
+          "load_id": "Select a configured load.",
+          "action": "Edit settings or delete the load."
+        }
+      },
+      "edit_load": {
+        "title": "Edit managed load",
+        "description": "Update control relays (via +), power sensors, thresholds, and timers.",
+        "data": {
+          "name": "Load name",
+          "actuator_entity_ids": "Control entity(ies) (switch / relay)",
+          "power_entity_ids": "Dedicated power sensor(s) (optional)",
+          "safety_binary_entity_id": "External safety binary sensor (optional)",
+          "priority": "Priority rank (1 = highest)",
+          "p_start_w": "Surplus start threshold (W)",
+          "p_stop_w": "Stop threshold (W, negative = import tolerance)",
+          "p_nominal_w": "Estimated nominal power (W)",
+          "t_confirm_on_s": "Turn-on confirmation delay (s)",
+          "t_confirm_off_s": "Turn-off confirmation delay (s)",
+          "t_min_on_s": "Minimum on-time (s)",
+          "t_min_off_s": "Minimum off-time (s)",
+          "allow_lower_priority_bypass": "Allow bypass to lower-priority loads",
+          "allow_battery_discharge_share": "Allow sharing battery charging power",
+          "battery_min_soc_pct": "Minimum required battery SoC (%)"
+        },
+        "data_description": {
+          "name": "Friendly name for the load.",
+          "actuator_entity_ids": "Click + to select 1 or multiple control entities.",
+          "power_entity_ids": "Click + to add one or more dedicated power sensors.",
+          "safety_binary_entity_id": "Turns the load OFF when this safety sensor is ON.",
+          "priority": "Priority rank (1 = highest).",
+          "p_start_w": "Minimum surplus required to start.",
+          "p_stop_w": "Stop threshold (negative = import tolerance).",
+          "p_nominal_w": "Estimated nominal power (W).",
+          "t_confirm_on_s": "Continuous time above start threshold before ON (s).",
+          "t_confirm_off_s": "Continuous time below stop threshold before OFF (s).",
+          "t_min_on_s": "Minimum on-time (s).",
+          "t_min_off_s": "Minimum off-time (s).",
+          "allow_lower_priority_bypass": "Allow bypass to lower-priority loads.",
+          "allow_battery_discharge_share": "Allow sharing battery charging power.",
+          "battery_min_soc_pct": "Minimum battery SoC (%)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "load_pilot_mode": {
+        "state": {
+          "auto": "Automatic (Surplus / Schedule)",
+          "manual_on": "Manual ON",
+          "manual_off": "Manual OFF"
+        }
+      }
+    },
+    "sensor": {
+      "decision_reason": {
+        "state": {
+          "safety_or_unavailable": "Safety tripped or unavailable",
+          "manual_override": "Manual override active",
+          "tariff_red_blocked": "Blocked (Tempo Red)",
+          "tariff_hc_force_on": "Forced ON (Off-Peak)",
+          "schedule_force_on": "Scheduled: Force ON",
+          "schedule_blocked": "Scheduled: Blocked",
+          "surplus_min_on_hold": "Minimum on-time hold",
+          "surplus_min_off_hold": "Minimum off-time hold",
+          "surplus_confirm_on_wait": "Waiting turn-on confirmation",
+          "surplus_confirm_off_wait": "Waiting turn-off confirmation",
+          "surplus_allocated": "Solar surplus allocated",
+          "surplus_insufficient": "Insufficient surplus"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_manual_override": {
+      "name": "Manual load override",
+      "description": "Force a load ON, OFF, or back to automatic mode, with an optional timer.",
+      "fields": {
+        "load_id": {
+          "name": "Load ID",
+          "description": "Technical identifier of the managed load (e.g. water_heater)."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "Choose Automatic, Manual ON, or Manual OFF."
+        },
+        "duration_minutes": {
+          "name": "Override duration (minutes)",
+          "description": "0 = permanent until the next manual change."
+        }
+      }
+    },
+    "set_schedule_slots": {
+      "name": "Set schedule slots (15 min)",
+      "description": "Configure a range of 15-minute slots (0 = 00:00, 95 = 23:45) for a given day.",
+      "fields": {
+        "load_id": {
+          "name": "Load ID",
+          "description": "Technical identifier of the managed load (e.g. water_heater)."
+        },
+        "day": {
+          "name": "Day of week (0 = Monday, 6 = Sunday)",
+          "description": "0 = Monday, 1 = Tuesday, 2 = Wednesday, 3 = Thursday, 4 = Friday, 5 = Saturday, 6 = Sunday."
+        },
+        "start_slot": {
+          "name": "Start slot (0-95)",
+          "description": "Start index out of 96 15-min slots (0 = 00:00, 24 = 06:00, 88 = 22:00)."
+        },
+        "end_slot": {
+          "name": "End slot (0-95)",
+          "description": "Inclusive end index out of 96 15-min slots (23 = 05:45, 95 = 23:45)."
+        },
+        "action": {
+          "name": "Action",
+          "description": "Action applied to the selected slots."
+        }
+      }
+    },
+    "apply_schedule_preset": {
+      "name": "Apply weekly schedule preset",
+      "description": "Quickly apply a preset profile across all 7 days of the week.",
+      "fields": {
+        "load_id": {
+          "name": "Load ID",
+          "description": "Technical identifier of the managed load (e.g. water_heater)."
+        },
+        "preset": {
+          "name": "Preset",
+          "description": "Weekly profile applied across all 7 days."
+        }
+      }
+    }
+  }
+}
