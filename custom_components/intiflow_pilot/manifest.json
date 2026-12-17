@@ -1,7 +1,7 @@
 {
   "domain": "intiflow_pilot",
   "name": "IntiFlow Pilot",
-  "codeowners": [@IntiFlow],
+  "codeowners": ["@IntiFlow"],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/IntiFlow/IntiFlow-Pilot",
