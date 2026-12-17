@@ -89,6 +89,7 @@ Pour débuter sans risque, utilisez ces repères selon le type d'équipement. Le
 ---
 
 ## Ajouter la carte de planification (`intiflow-schedule-card`)
+![Grille hebdomadaire IntiFlow Pilot](docs/schedule-card.png)
 
 Après l'installation et le redémarrage de Home Assistant, l'intégration copie automatiquement la carte dans `/config/www/intiflow-schedule-card/intiflow-schedule-card.js` et enregistre la ressource Lovelace.
 
