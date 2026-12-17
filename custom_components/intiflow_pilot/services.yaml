@@ -1,6 +1,7 @@
 set_manual_override:
   name: Forçage manuel d'un équipement
   description: Force un équipement en marche, à l'arrêt ou le repasse en mode automatique, avec minuterie optionnelle.
+  target:
   fields:
     load_id:
       name: Identifiant de l'équipement
@@ -18,9 +19,9 @@ set_manual_override:
             - label: Automatique (Planning / Surplus)
               value: none
             - label: Marche forcée
-              value: on
+              value: "on"
             - label: Arrêt forcé
-              value: off
+              value: "off"
     duration_minutes:
       name: Durée du forçage (minutes)
       description: 0 = permanent jusqu'au prochain changement manuel.
